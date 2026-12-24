@@ -1052,7 +1052,7 @@ try {
 
     $ready = $false
     for ($attempt = 1; $attempt -le 30; $attempt++) {
-        docker exec $containerName pg_isready `
+        docker exec $containerName pg_isready -h 127.0.0.1 `
             -U $databaseUser `
             -d $databaseName | Out-Null
 
@@ -1106,6 +1106,6 @@ try {
 }
 finally {
     if ($containerCreated) {
-        docker rm -f $containerName 2>$null | Out-Null
+        docker stop $containerName 2>$null | Out-Null
     }
 }

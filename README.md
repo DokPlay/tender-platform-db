@@ -88,7 +88,7 @@ The script:
 10. analyzes JSON plans for 60,000 lots and 240,000 bids: the `awarded_at` range must remain an index condition, and admitted bids must use a covering `Index Only Scan` with no heap fetches;
 11. proves that the internal schema component cannot be run directly and leave tables in `public`;
 12. deliberately breaks the second installation stage to prove a complete rollback, and verifies that a repeated clean-only installation fails safely without losing existing data;
-13. removes only the container it created.
+13. stops the new container and keeps its data for inspection. Each run creates a separate container.
 
 ## Manual installation with psql
 
